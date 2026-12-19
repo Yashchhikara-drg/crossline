@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crossline: talk to a stranger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-state="idle">
+  <header>
+    <span class="mark">Crossline</span>
+    <span class="online" id="online" aria-live="polite"></span>
+  </header>
+
+  <main>
+    <div class="stage" aria-hidden="true">
+      <div class="ring base"></div>
+      <div class="ring halo"></div>
+      <div class="ring remote" id="remoteRing"></div>
+      <div class="ring local" id="localRing"></div>
+      <div class="disc"></div>
+    </div>
+
+    <h1 id="status">Talk to someone new</h1>
+    <p id="hint">Press start and you'll be paired with a random person for a voice-only call.</p>
+
+    <div class="prefs idle-only">
+      <label>Interests
+        <input id="interests" type="text" maxlength="120" placeholder="music, cricket, startups (optional, up to 5)">
+      </label>
+      <label>I speak
+        <select id="lang">
+          <option value="en">English</option>
+          <option value="hi">Hindi</option>
+          <option value="pa">Punjabi</option>
+          <option value="es">Spanish</option>
+          <option value="fr">French</option>
+          <option value="de">German</option>
+          <option value="pt">Portuguese</option>
+          <option value="ar">Arabic</option>
+          <option value="ru">Russian</option>
+          <option value="ja">Japanese</option>
+          <option value="ko">Korean</option>
+          <option value="zh">Chinese</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="langOnly" checked>
+        Only match me with people who speak this language
+      </label>
+    </div>
+
+    <div class="auth idle-only">
+      <div id="gbtn"></div>
+      <p id="who"></p>
+    </div>
+
+    <div class="controls">
+      <button id="start" class="primary idle-only">Start talking</button>
+      <button id="next" class="primary live-only">Next person</button>
+      <button id="mute" class="live-only" aria-pressed="false">Mute</button>
+      <button id="report" class="danger live-only">Report</button>
+      <button id="stop" class="live-only">End</button>
+    </div>
+
+    <label class="age idle-only">
+      <input type="checkbox" id="age">
+      I'm 18 or older and I agree to the rules below.
+    </label>
+  </main>
+
+  <footer>
+    <p>Voice only. Calls go directly between the two people and this site doesn't record them. Don't harass, threaten, or share sexual content. Use Report if someone does; repeatedly reported users are banned.</p>
+  </footer>
+
+  <audio id="remoteAudio" autoplay playsinline></audio>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
